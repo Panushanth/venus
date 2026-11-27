@@ -53,7 +53,7 @@ export function HeroSlideshow() {
         <p>Wedding · Events · Portraits · Commercials<br />Cinematic Films and More</p>
         <div className="actions">
           <button type="button" className="btn gold" onClick={() => requireAccount('/booking')}>Book Your Event {icon('ArrowRight', 16)}</button>
-          <button type="button" className="btn outline" onClick={() => setModal({ type: 'video', src: '/assets/showreel.mp4' })}>{icon('Play', 16)} Explore Our Work</button>
+          <button type="button" className="btn outline" onClick={() => setModal({ type: 'video', src: `${import.meta.env.BASE_URL}assets/showreel.mp4` })}>{icon('Play', 16)} Explore Our Work</button>
         </div>
         <div className="hero-pagination" aria-label="Choose a featured image">
           <span className="hero-page-number">{String(index + 1).padStart(2, '0')} / 03</span>

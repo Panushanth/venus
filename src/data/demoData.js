@@ -1,4 +1,4 @@
-const img = name => '/assets/' + name + '.jpg';
+const img = name => import.meta.env.BASE_URL + 'assets/' + name + '.jpg';
 export const initial = {
   settings: { name: 'Venus Creation', email: '', phone: '', whatsapp: '', address: '', hours: '', instagram: '', facebook: '', youtube: '', tiktok: '', currency: 'USD', eventsCovered: '', happyClients: '', yearsExperience: '', clientSatisfaction: '', story: 'Venus Creation was born from a passion for storytelling through the lens. We capture life’s most meaningful moments for individuals, families and brands.', vision: 'To be a leading creative studio known for timeless stories and cinematic excellence.', mission: 'To capture, create and preserve your most valuable moments.', values: 'Creativity, quality, trust and client happiness.' },
   services: [['Wedding & Engagement', 'Camera', 'wedding'], ['Event Coverage', 'Video', 'event'], ['Portrait & Lifestyle', 'Users', 'portrait'], ['Commercial & Brand Films', 'Clapperboard', 'commercial'], ['Aerial & Drone Shots', 'Plane', 'drone'], ['Cinematic Editing', 'Film', 'product1']].map((x, i) => ({ id: 's' + i, title: x[0], icon: x[1], image: img(x[2]), features: ['Candid and traditional coverage\nCeremony and reception storytelling\nEdited high-resolution photographs\nCinematic highlight options', 'Birthday, cultural and corporate events\nKey moments and candid coverage\nEvent highlight video\nEdited digital delivery', 'Individual and family portraits\nOutdoor or studio concepts\nCreative direction and posing support\nProfessional photo retouching', 'Product and brand photography\nPromotional video concepts\nVisual storytelling for social media\nEdited digital deliverables', 'Aerial establishing shots\nScenic and venue perspectives\nSubject to permissions and weather\nEdited footage options', 'Color grading and correction\nCinematic highlight editing\nSound and music integration\nExport for your intended platform'][i], description: ['Authentic moments, beautifully captured.', 'Photography and films for your celebrations.', 'Expressive portraits for every story.', 'Creative visual content for your brand.', 'A unique perspective from above.', 'Professional color grading and editing.'][i] })),
@@ -11,7 +11,13 @@ export const initial = {
 };
 export const load = () => {
   try {
-    return { ...initial, ...JSON.parse(localStorage.getItem('venus-demo-v1') || '{}') };
+    const saved = JSON.parse(localStorage.getItem('venus-demo-v1') || '{}', (key, value) => {
+      if (typeof value === 'string' && ['image', 'video', 'src', 'file'].includes(key)) {
+        return value.replace(/^\/(?:VenusStudio\.ch\/|venus\/)?assets\//, import.meta.env.BASE_URL + 'assets/');
+      }
+      return value;
+    });
+    return { ...initial, ...saved };
   }
   catch {
     return initial;

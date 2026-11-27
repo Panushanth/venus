@@ -24,7 +24,7 @@ export function About() {
     )),
     band('film', h(
       'button',
-      { className: 'wrap showreel', onClick: () => setModal({ type: 'video', src: '/assets/showreel.mp4' }), 'aria-label': 'Play studio showreel' },
+      { className: 'wrap showreel', onClick: () => setModal({ type: 'video', src: `${import.meta.env.BASE_URL}assets/showreel.mp4` }), 'aria-label': 'Play studio showreel' },
       picture(A('showreel'), 'Filmmaker at sunset'),
       el('span', 'play', icon('Play', 30))
     )),
